@@ -1,0 +1,13 @@
+Gotham Commerce OS · Rendimiento de consultas · 1/12/2026, 9:55:05 a. m.
+Datos: 100,000 ventas, 177,778 líneas, 2,003 clientes (carga en 5.3 s)
+Ventas que no cuadran con sus líneas después de la carga: 0
+Tiempo: mediana de 7 corridas de EXPLAIN ANALYZE (Execution Time)
+
+Consulta                                       Sin índices   Con índices  Mejora   Índice que usa
+Q1 Reporte de ventas del último mes              22.63 ms     10.41 ms      2x   venta_fecha_ix
+Q2 Historial de compras de un cliente             6.30 ms      0.06 ms    100x   venta_cliente_fecha_ix
+Q3 Detalle de una venta                           9.41 ms      0.04 ms    248x   linea_venta_venta_ix
+Q4 Bandeja de DTE con error o pendientes         10.74 ms      0.12 ms     88x   venta_pendiente_dte_ix
+Q5 Ventas de un producto en el año              101.31 ms    102.21 ms      1x   linea_venta_producto_ix
+
+Creación de los 7 índices: 0.76 s · tamaño de tablas 28 MB · tamaño de índices 20 MB

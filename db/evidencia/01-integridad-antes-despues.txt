@@ -1,0 +1,28 @@
+Gotham Commerce OS · Integridad de datos · 1/12/2026, 9:55:05 a. m.
+PostgreSQL 17 (PGlite) · esquema "antes" = tipos de src/lib/types.ts sin reglas · esquema "gotham" = db/schema.sql
+
+ #  Caso inválido                                 Antes      Después    Motivo del rechazo (después)
+ 1  Cliente con DUI de 4 dígitos               ACEPTADO   rechazado  new row for relation "cliente" violates check constraint "cliente_documento_formato"
+ 2  Cliente repetido (mismo NIT)               ACEPTADO   rechazado  duplicate key value violates unique constraint "cliente_documento_uq"
+ 3  Producto con precio 0                      ACEPTADO   rechazado  new row for relation "producto" violates check constraint "producto_precio_check"
+ 4  Producto con precio negativo               ACEPTADO   rechazado  value for domain dinero violates check constraint "dinero_check"
+ 5  Impuesto de 130 %                          ACEPTADO   rechazado  value for domain porcentaje violates check constraint "porcentaje_check"
+ 6  Venta de un cliente que no existe          ACEPTADO   rechazado  insert or update on table "venta" violates foreign key constraint "venta_cliente_id_fkey"
+ 7  Venta cuyo total no es subtotal + IVA      ACEPTADO   rechazado  new row for relation "venta" violates check constraint "venta_total_cuadra"
+ 8  Venta con estado inexistente               ACEPTADO   rechazado  invalid input value for enum estado_venta: "pagada"
+ 9  Venta con método de pago inexistente       ACEPTADO   rechazado  invalid input value for enum metodo_pago: "bitcoin"
+10  Venta sin líneas                           ACEPTADO   rechazado  La venta 5 no tiene líneas
+11  Línea con cantidad 0                       ACEPTADO   rechazado  new row for relation "linea_venta" violates check constraint "linea_venta_cantidad_check"
+12  Línea con subtotal mal calculado           ACEPTADO   rechazado  new row for relation "linea_venta" violates check constraint "linea_subtotal_cuadra"
+13  Anular una venta sin motivo                ACEPTADO   rechazado  new row for relation "venta" violates check constraint "venta_motivo_anulacion"
+14  Saltar de confirmada a anulada             ACEPTADO   rechazado  Transición de estado no permitida: confirmada -> anulada
+15  Usuario con contraseña en texto plano      ACEPTADO   rechazado  new row for relation "usuario" violates check constraint "usuario_password_hash_check"
+16  Correo de usuario repetido                 ACEPTADO   rechazado  duplicate key value violates unique constraint "usuario_email_uq"
+17  Número de control mal formado              ACEPTADO   rechazado  new row for relation "factura" violates check constraint "factura_numero_control_check"
+18  Cambiar el sello de una factura emitida    ACEPTADO   rechazado  La factura DTE-01-A001P001-000000000000001 ya tiene sello de Hacienda y no se puede modificar
+19  Borrar una factura emitida                 ACEPTADO   rechazado  Las facturas no se borran; se anulan
+20  Borrar un evento de la bitácora            ACEPTADO   rechazado  La bitácora de auditoría no se modifica ni se borra
+
+Datos inválidos aceptados: antes 20 de 20 · después 0 de 20
+Contraseñas guardadas en texto plano: antes 3 · después 0
+Dinero en coma flotante (74.90 x 3 + 0.10 + 0.20): double precision = 225.00000000000003 · numeric(12,2) = 225.00

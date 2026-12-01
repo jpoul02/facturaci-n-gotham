@@ -1,0 +1,31 @@
+
+ RUN  v4.1.9 C:/Users/moran/Desktop/facturaci-n-gotham
+
+ ✓ db/db.test.ts > D1 esquema y datos iniciales > crea las 8 tablas y carga el seed del prototipo 1938ms
+ ✓ db/db.test.ts > D2 contraseñas > guarda bcrypt y nunca el texto plano 2102ms
+ ✓ db/db.test.ts > D2 contraseñas > verificar_login acepta la clave correcta y rechaza la incorrecta 2388ms
+ ✓ db/db.test.ts > D2 contraseñas > rechaza guardar una contraseña sin hash 1946ms
+ ✓ db/db.test.ts > D3 integridad de dominio > rechaza correo de usuario repetido aunque cambien las mayúsculas 2094ms
+ ✓ db/db.test.ts > D3 integridad de dominio > rechaza DUI y NIT con formato inválido y documentos repetidos 1925ms
+ ✓ db/db.test.ts > D3 integridad de dominio > rechaza precios en cero, montos negativos y porcentajes fuera de 0 a 100 1915ms
+ ✓ db/db.test.ts > D3 integridad de dominio > rechaza estados y métodos de pago que no existen 2029ms
+ ✓ db/db.test.ts > D4 integridad de las ventas > registra una venta completa y sus totales cuadran 1948ms
+ ✓ db/db.test.ts > D4 integridad de las ventas > rechaza una venta cuyo total no es subtotal + impuesto 1850ms
+ ✓ db/db.test.ts > D4 integridad de las ventas > rechaza al confirmar una venta cuyas líneas no suman el subtotal 2187ms
+ ✓ db/db.test.ts > D4 integridad de las ventas > rechaza líneas con cantidad cero o subtotal mal calculado 1869ms
+ ✓ db/db.test.ts > D4 integridad de las ventas > rechaza ventas de clientes inexistentes y borrar productos ya vendidos 1890ms
+ ✓ db/db.test.ts > D5 ciclo de vida de la venta > rechaza transiciones de estado no permitidas 1756ms
+ ✓ db/db.test.ts > D5 ciclo de vida de la venta > exige motivo para anular y deja el cambio en la bitácora 1905ms
+ ✓ db/db.test.ts > D5 ciclo de vida de la venta > no permite cambiar los montos de una venta confirmada 1882ms
+ ✓ db/db.test.ts > D6 documentos emitidos y bitácora > una factura con sello de Hacienda no se modifica ni se borra 1862ms
+ ✓ db/db.test.ts > D6 documentos emitidos y bitácora > rechaza números de control con formato inválido o repetidos 1895ms
+ ✓ db/db.test.ts > D6 documentos emitidos y bitácora > la bitácora de auditoría es de solo inserción 1853ms
+ ✓ db/db.test.ts > D7 roles con el mínimo privilegio > la aplicación no puede leer hashes, borrar ventas ni cambiar el esquema 2144ms
+ ✓ db/db.test.ts > D7 roles con el mínimo privilegio > el rol de reportes solo lee 2027ms
+ ✓ db/db.test.ts > D8 respaldo y restauración > el respaldo con pg_dump se restaura con los mismos datos y las mismas reglas 3964ms
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  09:55:51
+   Duration  46.33s (transform 118ms, setup 315ms, import 148ms, tests 45.38s, environment 0ms)
+

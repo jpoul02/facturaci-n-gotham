@@ -1,0 +1,11 @@
+Gotham Commerce OS · Respaldo y restauración · 1/12/2026, 9:55:05 a. m.
+Herramienta: pg_dump (pglite-tools) en formato SQL plano, esquema gotham
+
+Respaldo:     1.50 s · 41.1 MB
+Restauración: 19.72 s en una base vacía
+Filas comparadas: 279,784 en la original · 279,784 en la restaurada
+Huella MD5 original:   881f9eb4bfb6a8d9f9e8f360765960cf
+Huella MD5 restaurada: 881f9eb4bfb6a8d9f9e8f360765960cf
+Coinciden: SÍ
+Objetos restaurados: 8 tablas, 27 índices, 7 triggers
+Las reglas siguen activas en la copia (borrar la bitácora): SÍ, se rechazó

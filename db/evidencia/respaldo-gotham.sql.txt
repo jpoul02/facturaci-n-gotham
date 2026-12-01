@@ -1,0 +1,177 @@
+--
+-- PostgreSQL database dump
+--
+
+
+-- Dumped from database version 19.0
+-- Dumped by pg_dump version 19.0
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+--
+-- Name: gotham; Type: SCHEMA; Schema: -; Owner: -
+--
+
+CREATE SCHEMA gotham;
+
+
+--
+-- Name: dinero; Type: DOMAIN; Schema: gotham; Owner: -
+--
+
+CREATE DOMAIN gotham.dinero AS numeric(12,2)
+	CONSTRAINT dinero_check CHECK ((VALUE >= (0)::numeric));
+
+
+--
+-- Name: estado_venta; Type: TYPE; Schema: gotham; Owner: -
+--
+
+CREATE TYPE gotham.estado_venta AS ENUM (
+    'borrador',
+    'confirmada',
+    'procesando_dte',
+    'autorizada',
+    'error_dte',
+    'anulacion_solicitada',
+    'anulada'
+);
+
+
+--
+-- Name: metodo_pago; Type: TYPE; Schema: gotham; Owner: -
+--
+
+CREATE TYPE gotham.metodo_pago AS ENUM (
+    'efectivo',
+    'tarjeta',
+    'transferencia'
+);
+
+
+--
+-- Name: porcentaje; Type: DOMAIN; Schema: gotham; Owner: -
+--
+
+CREATE DOMAIN gotham.porcentaje AS numeric(5,2)
+	CONSTRAINT porcentaje_check CHECK (((VALUE >= (0)::numeric) AND (VALUE <= (100)::numeric)));
+
+
+--
+-- Name: rol_usuario; Type: TYPE; Schema: gotham; Owner: -
+--
+
+CREATE TYPE gotham.rol_usuario AS ENUM (
+    'vendedor',
+    'supervisor',
+    'administrador'
+);
+
+
+--
+-- Name: tipo_documento; Type: TYPE; Schema: gotham; Owner: -
+--
+
+CREATE TYPE gotham.tipo_documento AS ENUM (
+    'DUI',
+    'NIT',
+    'Pasaporte'
+);
+
+
+--
+-- Name: auditar_estado_venta(); Type: FUNCTION; Schema: gotham; Owner: -
+--
+
+CREATE FUNCTION gotham.auditar_estado_venta() RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
+BEGIN
+  INSERT INTO evento_auditoria (usuario_id, usuario_nombre, accion, detalle)
+  VALUES (
+    nullif(current_setting('gotham.usuario_id', TRUE), '')::INTEGER,
+    coalesce(nullif(current_setting('gotham.usuario_nombre', TRUE), ''), 'sistema'),
+    'venta_estado',
+    format('Venta %s: %s -> %s', NEW.codigo, OLD.estado, NEW.estado)
+  );
+  RETURN NULL;
+END $$;
+
+
+--
+-- Name: bitacora_solo_insercion(); Type: FUNCTION; Schema: gotham; Owner: -
+--
+
+CREATE FUNCTION gotham.bitacora_solo_insercion() RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
+BEGIN
+  RAISE EXCEPTION 'La bitácora de auditoría no se modifica ni se borra' USING ERRCODE = 'insufficient_privilege';
+END $$;
+
+
+--
+-- Name: hash_password(text); Type: FUNCTION; Schema: gotham; Owner: -
+--
+
+CREATE FUNCTION gotham.hash_password(clave text) RETURNS text
+    LANGUAGE sql
+    SET search_path TO 'gotham', 'public'
+    AS $$
+  SELECT crypt(clave, gen_salt('bf', 10))
+$$;
+
+
+--
+-- Name: proteger_factura_sellada(); Type: FUNCTION; Schema: gotham; Owner: -
+--
+
+CREATE FUNCTION gotham.proteger_factura_sellada() RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
+BEGIN
+  IF TG_OP = 'DELETE' THEN
+    RAISE EXCEPTION 'Las facturas no se borran; se anulan' USING ERRCODE = 'insufficient_privilege';
+  END IF;
+  IF OLD.sello_recepcion IS NOT NULL THEN
+    RAISE EXCEPTION 'La factura % ya tiene sello de Hacienda y no se puede modificar', OLD.numero_control
+      USING ERRCODE = 'insufficient_privilege';
+  END IF;
+  RETURN NEW;
+END $$;
+
+
+--
+-- Name: proteger_montos_venta(); Type: FUNCTION; Schema: gotham; Owner: -
+--
+
+CREATE FUNCTION gotham.proteger_montos_venta() RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
+BEGIN
+  IF (NEW.subtotal, NEW.descuento, NEW.impuesto, NEW.total, NEW.cliente_id)
+     IS DISTINCT FROM (OLD.subtotal, OLD.descuento, OLD.impuesto, OLD.total, OLD.cliente_id)
+     AND OLD.estado <> 'borrador' THEN
+    RAISE EXCEPTION 'Los montos y el cliente de una venta confirmada no se pueden cambiar'
+      USING ERRCODE = 'check_violation';
+  END IF;
+  RETURN NEW;
+END $$;
+
+
+--
+-- Name: validar_cuadre_venta(); Type: FUNCTION; Schema: gotham; Owner: -
+--
+
+CREATE FUNCTION gotham.validar_
+... (recortado para la evidencia)

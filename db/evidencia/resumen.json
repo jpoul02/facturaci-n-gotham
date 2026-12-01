@@ -1,0 +1,78 @@
+{
+  "fecha": "1/12/2026, 9:55:05 a. m.",
+  "integridad": {
+    "aceptadosAntes": 20,
+    "aceptadosDespues": 0,
+    "casos": 20,
+    "claro": {
+      "antes": 3,
+      "despues": 0
+    }
+  },
+  "rendimiento": {
+    "conteo": {
+      "v": 100000,
+      "l": 177778,
+      "c": 2003
+    },
+    "descuadres": 0,
+    "sin": [
+      {
+        "ms": 22.629,
+        "plan": "Seq Scan"
+      },
+      {
+        "ms": 6.296,
+        "plan": "Seq Scan"
+      },
+      {
+        "ms": 9.408,
+        "plan": "Seq Scan"
+      },
+      {
+        "ms": 10.736,
+        "plan": "Seq Scan"
+      },
+      {
+        "ms": 101.308,
+        "plan": "Seq Scan"
+      }
+    ],
+    "con": [
+      {
+        "ms": 10.409,
+        "plan": "venta_fecha_ix"
+      },
+      {
+        "ms": 0.063,
+        "plan": "venta_cliente_fecha_ix"
+      },
+      {
+        "ms": 0.038,
+        "plan": "linea_venta_venta_ix"
+      },
+      {
+        "ms": 0.122,
+        "plan": "venta_pendiente_dte_ix"
+      },
+      {
+        "ms": 102.207,
+        "plan": "linea_venta_producto_ix"
+      }
+    ],
+    "consultas": [
+      "Q1 Reporte de ventas del último mes",
+      "Q2 Historial de compras de un cliente",
+      "Q3 Detalle de una venta",
+      "Q4 Bandeja de DTE con error o pendientes",
+      "Q5 Ventas de un producto en el año"
+    ]
+  },
+  "respaldo": {
+    "tRespaldo": 1.5023891000000003,
+    "tRestaura": 19.720885600000003,
+    "mb": "41.1",
+    "coincide": true,
+    "filas": 279784
+  }
+}
